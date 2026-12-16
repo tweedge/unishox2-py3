@@ -158,8 +158,11 @@ jobs:
         uses: docker/setup-qemu-action@v4
         with:
           platforms: all
+      - name: Upgrade pip
+        run: |
+          python -m pip install --upgrade "pip>=26.2"
       - name: Build and test wheels
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_ARCHS: ${{ matrix.archs }}
           # This package supports CPython only (see setup.cfg), so select CPython
